@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "200518252364",
+    "project_id": "bamtol-market-app-son",
+    "storage_bucket": "bamtol-market-app-son.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:200518252364:android:67f28ea3848e891f2441e9",
+        "android_client_info": {
+          "package_name": "com.devman.cloneapp.bamtol_market_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBShyPVuEFzrn-pOT-P1kC3FM3jAIrdt54"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
