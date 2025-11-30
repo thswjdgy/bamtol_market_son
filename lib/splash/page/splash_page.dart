@@ -16,6 +16,7 @@ class SplashPage extends GetView<SplashController> {
       body: Center(
         child: GetxListener<bool>(
           listen: (bool isLogined) {
+            // 🔥 Firebase 없음 → 항상 false → LoginPage 이동
             if (isLogined) {
               Get.offNamed('/home');
             } else {
@@ -36,12 +37,14 @@ class SplashPage extends GetView<SplashController> {
               },
               listen: (StepType? value) {
                 if (value == null) return;
+
                 switch (value) {
                   case StepType.init:
                   case StepType.dataLoad:
                     Get.find<DataLoadController>().loadData();
                     break;
                   case StepType.authCheck:
+                    // 🔥 Firebase 없음 → authCheck는 '로그인 안 됨'으로만 처리
                     Get.find<AuthenticationController>().authCheck();
                     break;
                 }
@@ -71,9 +74,7 @@ class _SplashView extends GetView<SplashController> {
               SizedBox(
                 width: 99,
                 height: 116,
-                child: Image.asset(
-                  'assets/images/logo_simbol.png',
-                ),
+                child: Image.asset('assets/images/logo_simbol.png'),
               ),
               const SizedBox(height: 40),
               const AppFont(
@@ -95,14 +96,12 @@ class _SplashView extends GetView<SplashController> {
           height: 200,
           child: Column(
             children: [
-              Obx(
-                () {
-                  return Text(
-                    '${controller.loadStep.value.name}중 입니다.',
-                    style: const TextStyle(color: Colors.white),
-                  );
-                },
-              ),
+              Obx(() {
+                return Text(
+                  '${controller.loadStep.value.name}중 입니다.',
+                  style: const TextStyle(color: Colors.white),
+                );
+              }),
               const SizedBox(height: 20),
               const CircularProgressIndicator(
                   strokeWidth: 1, color: Colors.white)
