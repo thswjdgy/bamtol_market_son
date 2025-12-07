@@ -43,3 +43,37 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Flutter/Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Android
+android/.gradle/
+android/local.properties
+android/*.iml
+android/.idea/
+
+# iOS
+ios/.symlinks/
+ios/Pods/
+ios/.generated/
+
+# Generated files
+*.g.dart
+*.freezed.dart
+.env

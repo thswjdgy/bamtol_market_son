@@ -28,15 +28,19 @@ class SignupPage extends GetWidget<SignupController> {
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
                   hintText: '닉네임',
-                  errorText: controller.isPossibleUseNickName.value
-                      ? null
-                      : '이미 존재하는 닉네임입니다.',
+                  errorText: controller.errorMessage.value,
                   hintStyle: const TextStyle(color: Color(0xff6D7179)),
                   focusedBorder: const UnderlineInputBorder(
                     borderSide: BorderSide(color: Color(0xff6D7179)),
                   ),
                   enabledBorder: const UnderlineInputBorder(
                     borderSide: BorderSide(color: Color(0xff6D7179)),
+                  ),
+                  errorBorder: const UnderlineInputBorder(
+                    borderSide: BorderSide(color: Colors.red),
+                  ),
+                  focusedErrorBorder: const UnderlineInputBorder(
+                    borderSide: BorderSide(color: Colors.red),
                   ),
                 ),
                 onChanged: controller.changeNickName,

@@ -1,16 +1,33 @@
-# bamtol_market_app
+# 🥕 밤톨마켓 (당근마켓 클론)
 
-A new Flutter project.
+Flutter로 만든 당근마켓 클론 앱입니다.
 
-## Getting Started
+## 실행 방법
 
-This project is a starting point for a Flutter application.
+```bash
+# 패키지 설치
+flutter pub get
 
-A few resources to get you started if this is your first Flutter project:
+# 실행
+flutter run
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## 주요 기능
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- ✅ 시작하기 페이지
+- ✅ 로그인/회원가입 (목업)
+- ✅ 상품 등록 (이미지, 카테고리, 가격, 설명)
+- ✅ 거래 희망 장소 선택 (지도)
+- ✅ 상품 목록 조회
+- ✅ 상품 등록 후 자동 새로고침
+
+## 기술 스택
+
+- Flutter
+- GetX (상태관리)
+- flutter_map (지도)
+- image_picker (이미지 선택)
+
+## 참고
+
+이 프로젝트는 Firebase 없이 목업 데이터로 동작합니다.

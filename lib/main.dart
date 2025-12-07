@@ -27,6 +27,9 @@ late SharedPreferences prefs;
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   prefs = await SharedPreferences.getInstance();
+  
+  // 🔥 시작하기 페이지 다시 보이도록 초기화 (테스트 후 이 줄 삭제 가능)
+  await prefs.remove('hasSeenStartPage');
 
   // Firebase 초기화 제거 - 목업으로 동작
 
