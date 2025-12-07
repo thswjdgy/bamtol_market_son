@@ -11,25 +11,29 @@ class App extends StatefulWidget {
 }
 
 class _AppState extends State<App> {
-  late bool isInitStarted;
+  // 🔥 시작하기 페이지를 봤는지 여부 (false = 아직 안 봄 → 시작하기 페이지 표시)
+  late bool hasSeenStartPage;
 
   @override
   void initState() {
     super.initState();
-    isInitStarted = prefs.getBool('isInitStarted') ?? true;
+    // 🔥 기본값 false: 처음 앱 실행 시 시작하기 페이지 표시
+    hasSeenStartPage = prefs.getBool('hasSeenStartPage') ?? false;
   }
 
   @override
   Widget build(BuildContext context) {
-    return isInitStarted
-        ? InitStartPage(
-            onStart: () {
-              setState(() {
-                isInitStarted = false;
-              });
-              prefs.setBool('isInitStarted', isInitStarted);
-            },
-          )
-        : const SplashPage();
+    // 🔥 시작하기 페이지를 아직 안 봤으면 InitStartPage 표시
+    if (!hasSeenStartPage) {
+      return InitStartPage(
+        onStart: () {
+          setState(() {
+            hasSeenStartPage = true;
+          });
+          prefs.setBool('hasSeenStartPage', true);
+        },
+      );
+    }
+    return const SplashPage();
   }
 }

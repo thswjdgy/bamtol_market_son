@@ -5,12 +5,13 @@ class LoginController extends GetxController {
 
   void googleLogin() {
     // 원래는 AuthenticationRepository.signInWithGoogle() 호출하는 자리
-    // 지금은 로그인 성공한 것처럼 홈으로 이동
-    Get.offNamed('/home');
+    // 🔥 로그인 후 회원가입 화면으로 이동
+    Get.toNamed('/signup');
   }
 
   void appleLogin() {
     // 원래는 AuthenticationRepository.signInWithApple() 호출하는 자리
-    Get.offNamed('/home');
+    // 🔥 로그인 후 회원가입 화면으로 이동
+    Get.toNamed('/signup');
   }
 }

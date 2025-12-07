@@ -13,13 +13,9 @@ import 'package:get/get.dart';
 
 class AuthenticationRepository extends GetxService {
   // ---------------------------
-  // FirebaseAuth 를 실제로 쓰지 않지만
-  // 구조를 유지하기 위해 남겨둔다.
-  // 타입은 dynamic 으로 변경해서 오류 제거
+  // Firebase 없이 목업으로 동작
   // ---------------------------
-  final dynamic _firebaseAuth;
-
-  AuthenticationRepository(this._firebaseAuth);
+  AuthenticationRepository();
 
 
   // ---------------------------
@@ -28,7 +24,7 @@ class AuthenticationRepository extends GetxService {
   Future<void> signInWithGoogle() async {
     // Firebase 없이 실행되도록 더미 동작
     await Future.delayed(const Duration(milliseconds: 300));
-    print('🔥 [Mock] Google Login Success');
+    // 목업: Google 로그인 성공 시뮬레이션
   }
 
   // ---------------------------
@@ -53,7 +49,7 @@ class AuthenticationRepository extends GetxService {
   // ---------------------------
   Future<void> signInWithApple() async {
     await Future.delayed(const Duration(milliseconds: 300));
-    print('🔥 [Mock] Apple Login Success');
+    // 목업: Apple 로그인 성공 시뮬레이션
   }
 
   // ---------------------------
@@ -61,6 +57,6 @@ class AuthenticationRepository extends GetxService {
   // ---------------------------
   Future<void> logout() async {
     await Future.delayed(const Duration(milliseconds: 200));
-    print('🔥 [Mock] Logout Success');
+    // 목업: 로그아웃 성공 시뮬레이션
   }
 }

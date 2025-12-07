@@ -1,9 +1,10 @@
-import 'package:bamtol_market_app/firebase_options.dart';
 import 'package:bamtol_market_app/app.dart';
 import 'package:bamtol_market_app/common/controller/authentication_controller.dart';
 import 'package:bamtol_market_app/common/controller/data_load_controller.dart';
-import 'package:bamtol_market_app/common/controller/bottom_nav_controller.dart'; // ✅ 추가
-import 'package:bamtol_market_app/home/page/home_page.dart';
+import 'package:bamtol_market_app/common/controller/bottom_nav_controller.dart';
+import 'package:bamtol_market_app/common/controller/common_layout_controller.dart';
+import 'package:bamtol_market_app/home/controller/home_controller.dart';
+import 'package:bamtol_market_app/product/repository/product_repository.dart';
 import 'package:bamtol_market_app/splash/controller/splash_controller.dart';
 import 'package:bamtol_market_app/user/login/page/login_page.dart';
 import 'package:bamtol_market_app/user/login/controller/login_controller.dart';
@@ -12,11 +13,11 @@ import 'package:bamtol_market_app/user/signup/controller/signup_controller.dart'
 
 // 🔥 글쓰기 페이지 import
 import 'package:bamtol_market_app/product/write/page/product_write_page.dart';
+import 'package:bamtol_market_app/product/write/controller/product_write_controller.dart';
 
 // ✅ Root 화면 import
 import 'package:bamtol_market_app/root.dart';
 
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -27,9 +28,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   prefs = await SharedPreferences.getInstance();
 
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  // Firebase 초기화 제거 - 목업으로 동작
 
   runApp(const MyApp());
 }
@@ -58,7 +57,12 @@ class MyApp extends StatelessWidget {
         Get.put(SplashController());
         Get.put(DataLoadController());
         Get.put(AuthenticationController());
-        Get.put(BottomNavController()); // ✅ 추가: Root에서 쓰는 컨트롤러
+        Get.put(BottomNavController());
+        Get.put(CommonLayoutController());
+        // 🔥 ProductRepository를 영구적으로 등록 (상품 데이터 유지)
+        Get.put(ProductRepository(), permanent: true);
+        // 🔥 HomeController 등록
+        Get.put(HomeController(Get.find<ProductRepository>()), permanent: true);
       }),
 
       getPages: [
@@ -90,6 +94,9 @@ class MyApp extends StatelessWidget {
         GetPage(
           name: '/product/write',
           page: () => const ProductWritePage(),
+          binding: BindingsBuilder(() {
+            Get.lazyPut<ProductWriteController>(() => ProductWriteController());
+          }),
         ),
       ],
     );

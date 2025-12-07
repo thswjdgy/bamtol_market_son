@@ -11,32 +11,6 @@ class Root extends GetView<BottomNavController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        leadingWidth: Get.width * 0.6,
-        leading: Padding(
-          padding: const EdgeInsets.only(left: 25),
-          child: Row(
-            children: [
-              const AppFont(
-                '아라동',
-                fontWeight: FontWeight.bold,
-                size: 20,
-                color: Colors.white,
-              ),
-              const SizedBox(width: 10),
-              SvgPicture.asset('assets/svg/icons/bottom_arrow.svg'),
-            ],
-          ),
-        ),
-        actions: [
-          SvgPicture.asset('assets/svg/icons/search.svg'),
-          const SizedBox(width: 15),
-          SvgPicture.asset('assets/svg/icons/list.svg'),
-          const SizedBox(width: 15),
-          SvgPicture.asset('assets/svg/icons/bell.svg'),
-          const SizedBox(width: 25),
-        ],
-      ),
 
       body: TabBarView(
         physics: const NeverScrollableScrollPhysics(),
