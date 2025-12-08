@@ -18,6 +18,12 @@ class HomeController extends GetxController {
     ],
   );
   RxBool isLoading = false.obs;
+  
+  // 🔥 검색 조건 관련
+  Rx<ProductCategoryType?> selectedCategory = Rx<ProductCategoryType?>(null);
+  RxString searchKeyword = ''.obs;
+  RxBool showOnlySale = true.obs; // 판매중만 보기
+  RxBool isSearchMode = false.obs; // 검색 모드 여부
 
   @override
   void onInit() {
@@ -42,6 +48,7 @@ class HomeController extends GetxController {
     productList.clear();
   }
 
+  @override
   void refresh() async {
     _initData();
     await _loadProductList();
@@ -57,5 +64,66 @@ class HomeController extends GetxController {
     }
     productList.addAll(result.list);
     isLoading(false);
+  }
+
+  // 🔥 카테고리 필터 변경
+  void setCategory(ProductCategoryType? category) {
+    selectedCategory.value = category;
+    _applyFilters();
+  }
+
+  // 🔥 판매중만 보기 토글
+  void toggleShowOnlySale(bool value) {
+    showOnlySale.value = value;
+    _applyFilters();
+  }
+
+  // 🔥 검색어로 검색 실행
+  void searchByKeyword(String keyword) {
+    searchKeyword.value = keyword;
+    isSearchMode.value = keyword.isNotEmpty;
+    _applyFilters();
+  }
+
+  // 🔥 필터 적용
+  void _applyFilters() {
+    // 상태 필터
+    List<ProductStatusType> statusFilter;
+    if (showOnlySale.value) {
+      statusFilter = [ProductStatusType.sale, ProductStatusType.reservation];
+    } else {
+      statusFilter = [
+        ProductStatusType.sale,
+        ProductStatusType.reservation,
+        ProductStatusType.soldOut,
+      ];
+    }
+
+    searchOption = ProductSearchOption(
+      status: statusFilter,
+      keyword: searchKeyword.value.isEmpty ? null : searchKeyword.value,
+      category: selectedCategory.value,
+      lastIndex: null,
+    );
+
+    productList.clear();
+    _loadProductList();
+  }
+
+  // 🔥 검색 모드 종료
+  void exitSearchMode() {
+    isSearchMode.value = false;
+    searchKeyword.value = '';
+    selectedCategory.value = null;
+    _applyFilters();
+  }
+
+  // 🔥 필터 초기화
+  void resetFilters() {
+    selectedCategory.value = null;
+    searchKeyword.value = '';
+    showOnlySale.value = true;
+    isSearchMode.value = false;
+    _applyFilters();
   }
 }

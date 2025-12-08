@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:bamtol_market_app/common/components/app_font.dart';
 import 'package:bamtol_market_app/common/model/product.dart';
 import 'package:bamtol_market_app/home/controller/home_controller.dart';
+import 'package:bamtol_market_app/home/page/search_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -30,7 +31,13 @@ class HomePage extends GetView<HomeController> {
           ]),
         ),
         actions: [
-          SvgPicture.asset('assets/svg/icons/search.svg'),
+          // 🔥 검색 아이콘 클릭 시 검색 페이지로 이동
+          GestureDetector(
+            onTap: () {
+              Get.to(() => const SearchPage());
+            },
+            child: SvgPicture.asset('assets/svg/icons/search.svg'),
+          ),
           const SizedBox(width: 15),
           SvgPicture.asset('assets/svg/icons/list.svg'),
           const SizedBox(width: 15),

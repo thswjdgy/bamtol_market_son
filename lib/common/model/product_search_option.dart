@@ -6,23 +6,34 @@ class ProductSearchOption extends Equatable {
   int? lastIndex;
   List<ProductStatusType>? status;
   String? ownerId;
+  // 🔥 검색 기능 추가
+  String? keyword;
+  ProductCategoryType? category;
 
   ProductSearchOption({
     this.lastIndex,
     this.status,
     this.ownerId,
+    this.keyword,
+    this.category,
   });
 
   ProductSearchOption copyWith({
     int? lastIndex,
     String? ownerId,
     List<ProductStatusType>? status,
+    String? keyword,
+    ProductCategoryType? category,
     bool clearLastIndex = false,
+    bool clearKeyword = false,
+    bool clearCategory = false,
   }) {
     return ProductSearchOption(
       lastIndex: clearLastIndex ? null : (lastIndex ?? this.lastIndex),
       status: status ?? this.status,
       ownerId: ownerId ?? this.ownerId,
+      keyword: clearKeyword ? null : (keyword ?? this.keyword),
+      category: clearCategory ? null : (category ?? this.category),
     );
   }
 
@@ -31,5 +42,7 @@ class ProductSearchOption extends Equatable {
         lastIndex,
         status,
         ownerId,
+        keyword,
+        category,
       ];
 }
